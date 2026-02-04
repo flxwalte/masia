@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Masía "L'Encant": Bodas & Eventos de Ensueño en Cataluña</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Montserrat:wght@300;400;600&family=Great+Vibes&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <style>
+        :root {
+            --primary-gold: #c5a059;
+            --secondary-terracotta: #cc5500; /* Color tierra / teja */
+            --dark-forest: #223322; /* Verde oscuro, como cipreses */
+            --cream-white: #f5f5dc;
+            --stone-gray: #787878;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            margin: 0;
+            background-color: var(--cream-white);
+            color: var(--dark-forest);
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        /* --- Global Styles --- */
+        h1, h2, h3 { font-family: 'Playfair Display', serif; color: var(--dark-forest); }
+        h1 { font-size: 3.5rem; color: var(--primary-gold); }
+        h2 { font-size: 2.5rem; color: var(--secondary-terracotta); text-align: center; margin-bottom: 50px; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 40px 20px; }
+        section { padding: 80px 0; border-bottom: 1px solid rgba(0,0,0,0.1); }
+
+        /* --- Header & Navigation --- */
+        header {
+            background-color: var(--dark-forest);
+            color: var(--cream-white);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+        nav { display: flex; justify-content: space-between; align-items: center; max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        .logo { font-family: 'Great Vibes', cursive; font-size: 2.8rem; color: var(--primary-gold); }
+        nav ul { list-style: none; margin: 0; padding: 0; display: flex; }
+        nav ul li { margin-left: 30px; }
+        nav ul li a { color: var(--cream-white); text-decoration: none; font-weight: 600; transition: color 0.3s; }
+        nav ul li a:hover { color: var(--primary-gold); }
+
+        /* --- Hero Section --- */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), 
+                        url('https://images.pexels.com/photos/1036853/pexels-photo-1036853.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2') no-repeat center center/cover;
+            height: 90vh; /* Más grande */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-shadow: 2px 2px 6px rgba(0,0,0,0.9);
+            animation: zoom-fade 2s forwards; /* Animación al cargar */
+        }
+        @keyframes zoom-fade {
+            from { transform: scale(1.1); opacity: 0.8; }
+            to { transform: scale(1); opacity: 1; }
+        }
+        .hero h1 { font-size: 4.5rem; color: var(--primary-gold); margin-bottom: 10px; }
+        .hero p { font-size: 1.5rem; margin-top: 10px; font-style: italic; }
+        .hero .cta-button {
+            background-color: var(--secondary-terracotta);
+            color: white;
+            padding: 18px 35px; /* Más grande */
+            text-decoration: none;
+            border-radius: 50px; /* Botón redondo */
+            margin-top: 40px;
+            font-weight: 700;
+            transition: background-color 0.3s, transform 0.3s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+        .cta-button:hover { background-color: #a34400; transform: translateY(-3px); }
+
+        /* --- General Content Styling --- */
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .card {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-top: 5px solid var(--primary-gold); /* Detalle dorado */
+        }
+        .card:hover { transform: translateY(-10px); box-shadow: 0 10px 20px rgba(0,0,0,0.15); }
+        .card i { font-size: 3.5rem; color: var(--secondary-terracotta); margin-bottom: 25px; }
+        .card h3 { color: var(--dark-forest); margin-top: 0; font-size: 1.8rem; }
+        .card p { color: var(--stone-gray); }
+
+        /* --- Image Grid for Sections --- */
+        .image-showcase {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px;
+            margin-top: 40px;
+        }
+        .image-showcase img {
+            width: 100%; height: 200px; object-fit: cover; border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1); transition: transform 0.3s;
+        }
+        .image-showcase img:hover { transform: scale(1.05); }
+
+        /* --- Menu Section (Banquete, Aperitivos, Bebidas) --- */
+        .menu-category { margin-bottom: 60px; }
+        .menu-category h3 { color: var(--secondary-terracotta); font-size: 2rem; text-align: center; margin-bottom: 30px; }
+        .menu-card { background: white; padding: 30px; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.08); }
+        .menu-item {
+            display: flex; justify-content: space-between; align-items: flex-start; /* Alinea arriba */
+            border-bottom: 1px dashed #ccc; padding: 15px 0;
+            position: relative;
+        }
+        .menu-item:last-child { border-bottom: none; }
+        .menu-item span:first-child { font-weight: 600; color: var(--dark-forest); flex: 1; margin-right: 15px; }
+        .menu-item span:last-child { color: var(--primary-gold); font-weight: bold; font-size: 1.1em; white-space: nowrap; }
+        .menu-description { font-size: 0.9em; color: var(--stone-gray); margin-top: 5px; grid-column: 1 / -1; } /* Ocupa todo el ancho */
+        .menu-item-details { display: flex; flex-direction: column; flex: 1; }
+
+        /* --- Intolerances --- */
+        .intolerances-list { list-style: none; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 15px; margin-top: 30px; }
+        .intolerances-list li {
+            background-color: var(--dark-forest);
+            color: var(--cream-white);
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: 600;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        /* --- Calendar & Reservations --- */
+        .calendar-nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        .calendar-nav button { background: var(--secondary-terracotta); color: white; border: none; padding: 8px 15px; border-radius: 5px; cursor: pointer; transition: background-color 0.3s; }
+        .calendar-nav button:hover { background-color: #a34400; }
+        .calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; text-align: center; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.08); }
+        .day-header { font-weight: bold; color: var(--dark-forest); padding: 10px 5px; }
+        .day { padding: 12px 5px; border: 1px solid #eee; border-radius: 5px; background-color: #fcfcfc; }
+        .day.available { background-color: #e6ffe6; cursor: pointer; transition: background-color 0.2s; }
+        .day.available:hover { background-color: #c9f0c9; }
+        .day.booked { background-color: #ffe6e6; color: #a0a0a0; text-decoration: line-through; }
+        .day.selected { background-color: var(--primary-gold); color: white; font-weight: bold; border-color: var(--primary-gold); }
+        .current-month { font-size: 1.2rem; font-weight: 600; color: var(--dark-forest); }
+
+        .reservation-form { background: white; padding: 30px; border-radius: 10px; margin-top: 30px; box-shadow: 0 5px 15px rgba(0,0,0,0.08); }
+        .reservation-form input, .reservation-form select, .reservation-form textarea {
+            width: 100%; padding: 12px; margin-bottom: 15px; border: 1px solid #ccc; border-radius: 5px;
+            font-family: 'Montserrat', sans-serif; box-sizing: border-box;
+        }
+        .reservation-form button {
+            background-color: var(--secondary-terracotta); color: white; padding: 12px 25px;
+            border: none; border-radius: 5px; cursor: pointer; font-weight: 600; transition: background-color 0.3s;
+        }
+        .reservation-form button:hover { background-color: #a34400; }
+
+        /* --- Guest Organizer --- */
+        .guest-organizer { background: white; padding: 30px; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.08); }
+        .guest-controls { display: flex; gap: 10px; margin-bottom: 20px; }
+        .guest-controls input { flex: 1; }
+        .guest-controls button { background: var(--dark-forest); color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; }
+        .guest-controls button:hover { background: #1a271a; }
+
+        .guest-list-area {
+            min-height: 100px; border: 1px dashed #ccc; padding: 15px; border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        .guest-item {
+            background: var(--primary-gold); color: white; padding: 8px 12px; border-radius: 20px;
+            margin: 5px; display: inline-block; cursor: grab; font-size: 0.9em;
+        }
+
+        .tables-area {
+            border: 2px solid var(--secondary-terracotta); padding: 20px; min-height: 250px; border-radius: 10px;
+            display: flex; flex-wrap: wrap; align-content: flex-start; gap: 15px;
+        }
+        .table-dropzone {
+            background-color: var(--cream-white); border: 2px dashed #bbb; padding: 15px; border-radius: 10px;
+            min-width: 150px; min-height: 120px; flex-grow: 1; display: flex; flex-direction: column;
+            align-items: center; justify-content: center; position: relative;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        .table-dropzone.dragging-over { border-color: var(--primary-gold); background-color: #fffaf0; }
+        .table-title { font-weight: bold; color: var(--dark-forest); margin-bottom: 10px; }
+        .table-guests-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; }
+
+        /* --- Footer --- */
+        footer {
+            background-color: var(--dark-forest);
+            color: var(--cream-white);
+            text-align: center;
+            padding: 50px 0;
+            margin-top: 80px;
+        }
+        footer a { color: var(--primary-gold); text-decoration: none; }
+        footer .social-icons i { font-size: 2rem; margin: 0 12px; color: var(--cream-white); transition: color 0.3s; }
+        footer .social-icons i:hover { color: var(--primary-gold); }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">L'Encant Masia</div>
+            <ul>
+                <li><a href="#home">Inicio</a></li>
+                <li><a href="#menus">Menús</a></li>
+                <li><a href="#reservas">Reservas</a></li>
+                <li><a href="#servicios">Servicios Extra</a></li>
+                <li><a href="#organizador">Organizador</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <h1 class="animate__animated animate__fadeInDown">L'Encant Masia</h1>
+        <p class="animate__animated animate__fadeInUp animate__delay-1s">Donde los sueños se hacen realidad, con el sabor de Cataluña.</p>
+        <a href="#contacto" class="cta-button animate__animated animate__zoomIn animate__delay-2s">Pide tu Presupuesto Personalizado</a>
+    </section>
+
+    <section id="about" class="container">
+        <h2>Un Lugar con Magia Propia</h2>
+        <p style="text-align: center; max-width: 800px; margin: 0 auto 50px; color: var(--stone-gray);">
+            En L'Encant Masia, cada celebración es una obra de arte. Nuestra masía centenaria, rodeada de campos de olivos y vistas a la montaña de Montserrat, es el lienzo perfecto para bodas, aniversarios y eventos corporativos que buscan la distinción y la autenticidad catalana.
+        </p>
+        <div class="grid-3">
+            <div class="card animate__animated animate__fadeInLeft">
+                <i class="fas fa-seedling"></i>
+                <h3>Entorno Natural</h3>
+                <p>Jardines exuberantes, viñedos y un paisaje idílico que te conectará con la esencia de Cataluña.</p>
+            </div>
+            <div class="card animate__animated animate__fadeInUp animate__delay-0.2s">
+                <i class="fas fa-hand-holding-heart"></i>
+                <h3>Atención Personalizada</h3>
+                <p>Cada pareja, cada evento, es único. Nuestro equipo se dedica a hacer tus deseos realidad.</p>
+            </div>
+            <div class="card animate__animated animate__fadeInRight animate__delay-0.4s">
+                <i class="fas fa-concierge-bell"></i>
+                <h3>Experiencia Gourmet</h3>
+                <p>Gastronomía de proximidad y alta cocina, diseñada para deleitar los paladares más exigentes.</p>
+            </div>
+        </div>
+        <div class="image-showcase">
+            <img src="https://images.pexels.com/photos/1723507/pexels-photo-1723507.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Jardines Masía">
+            <img src="https://images.pexels.com/photos/1105766/pexels-photo-1105766.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Banquete al aire libre">
+            <img src="https://images.pexels.com/photos/1689233/pexels-photo-1689233.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Interior salón de bodas">
+            <img src="https://images.pexels.com/photos/2219717/pexels-photo-2219717.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Ceremonia en la masía">
+        </div>
+    </section>
+
+    <section id="menus" class="container">
+        <h2>Sabores que Enamoran</h2>
+
+        <div class="menu-category animate__animated animate__fadeInLeft">
+            <h3>Aperitivos de Bienvenida <i class="fas fa-champagne-glasses" style="color:var(--primary-gold)"></i></h3>
+            <div class="menu-card">
+                <div class="menu-item">
+                    <div class="menu-item-details">
+                        <span>Mini Tartaletas de Foie Micuit con mermelada de higos</span>
+                        <p class="menu-description">Delicadeza y exquisitez en cada bocado.</p>
+                    </div>
+                    <span>6.50€ / Ud.</span>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-details">
+                        <span>Brochetas de Pulpo a la Gallega con patata confitada y pimentón de La Vera</span>
+                        <p class="menu-description">El sabor del mar en la tradición.</p>
+                    </div>
+                    <span>7.00€ / Ud.</span>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-details">
+                        <span>Vasitos de Crema de Calabaza Asada con crujiente de jamón ibérico</span>
+                        <p class="menu-description">Calidez y contrastes en una crema suave.</p>
+                    </div>
+                    <span>5.80€ / Ud.</span>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-details">
+                        <span>Croquetas de Setas de Temporada con aceite de trufa blanca</span>
+                        <p class="menu-description">El toque gourmet de la masía.</p>
+                    </div>
+                    <span>5.50€ / Ud.</span>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-details">
+                        <span>Bombones de Queso de Cabra con frutos rojos y pistachos</span>
+                        <p class="menu-description">Originalidad y frescura para sorprender.</p>
+                    </div>
+                    <span>6.20€ / Ud.</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="menu-category animate__animated animate__fadeInRight">
+            <h3>Platos Principales <i class="fas fa-utensils" style="color:var(--secondary-terracotta)"></i></h3>
+            <div class="menu-card">
+                <div class="menu-item">
+                    <div class="menu-item-details">
+                        <span>Rape a la Brasa con crema de marisco y verduras del huerto</span>
+                        <p class="menu-description">Frescura del Mediterráneo en tu plato.</p>
+                    </div>
+                    <span>42.00€</span>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-details">
+                        <span>Magret de Pato con salsa de cerezas y gratín de patata dauphinoise</span>
+                        <p class="menu-description">Un clásico elegante con un toque afrutado.</p>
+                    </div>
+                    <span>39.00€</span>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-details">
+                        <span>Solomillo de Ternera con foie a la plancha y reducción de Pedro Ximénez</span>
+                        <p class="menu-description">El plato estrella para los amantes de la carne.</p>
+                    </div>
+                    <span>48.00€</span>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-details">
+                        <span>Bacalao Confitado con alioli suave de miel y pimientos asados</span>
+                        <p class="menu-description">Un tributo al bacalao en su máxima expresión.</p>
+                    </div>
+                    <span>37.00€</span>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-details">
+                        <span>Cordero a Baja Temperatura con couscous de verduras y salsa de menta</span>
+                        <p class="menu-description">Ternera melosa y llena de sabor.</p>
+                    </div>
+                    <span>44.00€</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="menu-category animate__animated animate__fadeInLeft">
+            <h3>Postres de Autor <i class="fas fa-ice-cream" style="color:var(--primary-gold)"></i></h3>
+            <div class="menu-card">
+                <div class="menu-item">
+                    <div class="menu-item-details">
+                        <span>Cheesecake de frutos rojos con base de galleta de avena</span>
+                        <p class="menu-description">Clásico irresistible con frescura natural.</p>
+                    </div>
+                    <span>11.00€</span>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-details">
+                        <span>Coulant de Chocolate Negro con helado de vainilla Bourbon</span>
+                        <p class="menu-description">El postre perfecto para los chocolateros.</p>
+                    </div>
+                    <span>13.00€</span>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-details">
+                        <span>Tarta Tatin de Manzana con crema inglesa de Calvados</span>
+                        <p class="menu-description">Un postre francés clásico, cálido y delicioso.</p>
+                    </div>
+                    <span>12.50€</span>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-details">
+                        <span>Espuma de Yogurt con salsa de mango y crujiente de coco</span>
+                        <p class="menu-description">Ligero y refrescante, con toques tropicales.</p>
+                    </div>
+                    <span>10.50€</span>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-details">
+                        <span>Sinfonía de Frutas de Temporada con sorbete de cava</span>
+                        <p class="menu-description">La opción más fresca y saludable.</p>
+                    </div>
+                    <span>9.50€</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="menu-category animate__animated animate__fadeInRight">
+            <h3>Bodega & Bebidas <i class="fas fa-wine-glass-alt" style="color:var(--dark-forest)"></i></h3>
+            <div class="menu-card">
+                <div class="menu-item">
+                    <div class="menu-item-details">
+                        <span>Cava Brut Nature Gran Reserva D.O. Cava</span>
+                        <p class="menu-description">La elegancia de la burbuja catalana para el brindis.</p>
+                    </div>
+                    <span>30.00€</span>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-details">
+                        <span>Vino Blanco Ecológico D.O. Penedès (Xarel·lo)</span>
+                        <p class="menu-description">Frescura y carácter, ideal para pescados.</p>
+                    </div>
+                    <span>25.00€</span>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-details">
+                        <span>Vino Tinto Crianza D.O. Priorat (Garnacha, Cariñena)</span>
+                        <p class="menu-description">Intensidad y estructura, perfecto para carnes.</p>
+                    </div>
+                    <span>40.00€</span>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-details">
+                        <span>Barra Libre Estándar (cerveza, refrescos, vino de la casa)</span>
+                        <p class="menu-description">Duración 2 horas. Después, consumo aparte.</p>
+                    </div>
+                    <span>18.00€ / persona</span>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-details">
+                        <span>Combinados Premium (Maridaje de ginebras y rones)</span>
+                        <p class="menu-description">Selección de destilados de alta gama.</p>
+                    </div>
+                    <span>15.00€ / copa</span>
+                </div>
+            </div>
+        </div>
+
+        <h3 style="text-align: center; margin-top: 50px; color: var(--secondary-terracotta);">Nos adaptamos a cada necesidad <i class="fas fa-leaf"></i></h3>
+        <p style="text-align: center; max-width: 800px; margin: 0 auto 30px; color: var(--stone-gray);">
+            En L'Encant Masia, la felicidad de todos los invitados es nuestra prioridad. Por favor, infórmanos con antelación de cualquier intolerancia o alergia alimentaria. Nuestro chef creará opciones deliciosas y seguras.
+        </p>
+        <ul class="intolerances-list">
+            <li><i class="fas fa-wheat-alt"></i> Sin Gluten</li>
+            <li><i class="fas fa-cow"></i> Sin Lactosa</li>
+            <li><i class="fas fa-carrot"></i> Vegetariano</li>
+            <li><i class="fas fa-seedling"></i> Vegano</li>
+            <li><i class="fas fa-peanut"></i> Frutos Secos</li>
+            <li><i class="fas fa-shrimp"></i> Marisco</li>
+        </ul>
+    </section>
+
+    <section id="reservas" class="container">
+        <h2>Tu Fecha Perfecta Comienza Aquí</h2>
+        <p style="text-align: center; color: var(--stone-gray);">Consulta nuestro calendario de disponibilidad para bodas y eventos especiales, o reserva una mesa para disfrutar de nuestra carta de fin de semana.</p>
+
+        <div class="grid-3" style="margin-top: 50px;">
+            <div class="card" style="grid-column: span 2;">
+                <h3>Calendario de Eventos (Bodas & Celebraciones) <i class="fas fa-calendar-alt" style="color:var(--dark-forest); font-size:1.5rem;"></i></h3>
+                <p style="color: var(--stone-gray);">Las fechas en <span style="color: #e6ffe6; font-weight: bold;">verde</span> están disponibles. Haz clic para solicitar información.</p>
+                <div class="calendar-nav">
+                    <button onclick="changeMonth(-1)"><i class="fas fa-chevron-left"></i></button>
+                    <span id="currentMonthYear" class="current-month"></span>
+                    <button onclick="changeMonth(1)"><i class="fas fa-chevron-right"></i></button>
+                </div>
+                <div id="calendar" class="calendar-grid">
+                    </div>
+            </div>
+            <div class="card">
+                <h3>Reserva Mesa (Restaurante Fin de Semana) <i class="fas fa-table" style="color:var(--dark-forest); font-size:1.5rem;"></i></h3>
+                <p style="color: var(--stone-gray);">Nuestro restaurante abre al público los sábados y domingos para una experiencia gastronómica inolvidable.</p>
+                <form class="reservation-form">
+                    <input type="text" placeholder="Nombre completo" required>
+                    <input type="email" placeholder="Email" required>
+                    <input type="tel" placeholder="Teléfono" required>
+                    <input type="date" required>
+                    <select required>
+                        <option value="">Hora</option>
+                        <option value="13:00">13:00</option>
+                        <option value="13:30">13:30</option>
+                        <option value="14:00">14:00</option>
+                        <option value="14:30">14:30</option>
+                        <option value="20:00">20:00</option>
+                        <option value="20:30">20:30</option>
+                        <option value="21:00">21:00</option>
+                        <option value="21:30">21:30</option>
+                    </select>
+                    <input type="number" placeholder="Número de personas" min="1" required>
+                    <textarea placeholder="Comentarios o alergias (opcional)"></textarea>
+                    <button type="submit">Confirmar Reserva</button>
+                </form>
+            </div>
+        </div>
+
+        <h3 style="text-align: center; margin-top: 80px; color: var(--primary-gold);">¡Cenas Temáticas y Bailes! <i class="fas fa-music"></i></h3>
+        <p style="text-align: center; max-width: 900px; margin: 0 auto; color: var(--stone-gray);">
+            Además de bodas, L'Encant Masia organiza cenas temáticas especiales con música en vivo y baile en fechas señaladas. Sigue nuestras redes sociales para estar al tanto de los próximos eventos y ¡prepárate para una noche mágica!
+        </p>
+        <div class="image-showcase">
+            <img src="https://images.pexels.com/photos/1763075/pexels-photo-1763075.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Cena Gala">
+            <img src="https://images.pexels.com/photos/163884/pexels-photo-163884.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Baile en Masía">
+        </div>
+    </section>
+
+    <section id="servicios" class="container">
+        <h2>Servicios Exclusivos para tu Celebración</h2>
+        <p style="text-align: center; color: var(--stone-gray);">Todo lo que necesitas para un evento inolvidable, gestionado por profesionales de confianza.</p>
+        <div class="grid-3">
+            <div class="card animate__animated animate__fadeInUp">
+                <i class="fas fa-user-tie"></i>
+                <h3>Servicio de Gala</h3>
+                <p>Camareros profesionales uniformados, expertos en protocolo y atención personalizada para que a tus invitados no les falte nada.</p>
+            </div>
+            <div class="card animate__animated animate__fadeInUp" style="animation-delay: 0.2s;">
+                <i class="fas fa-compact-disc"></i>
+                <h3>DJ & Sonido</h3>
+                <p>Equipos de sonido de alta gama y DJs especializados en bodas que crearán la atmósfera perfecta desde el cóctel hasta el baile.</p>
+            </div>
+            <div class="card animate__animated animate__fadeInUp" style="animation-delay: 0.4s;">
+                <i class="fas fa-magic"></i>
+                <h3>Animadores & Monitores</h3>
+                <p>Cuidadores titulados y animadores infantiles para que los más pequeños se diviertan en un entorno seguro mientras los padres disfrutan.</p>
+            </div>
+            <div class="card animate__animated animate__fadeInUp">
+                <i class="fas fa-guitar"></i>
+                <h3>Música en Vivo</h3>
+                <p>Desde cuartetos de cuerda para la ceremonia hasta bandas de jazz o mariachis para sorprender a tus invitados en el banquete.</p>
+            </div>
+            <div class="card animate__animated animate__fadeInUp" style="animation-delay: 0.2s;">
+                <i class="fas fa-camera-retro"></i>
+                <h3>Fotografía & Drone</h3>
+                <p>Captura cada ángulo de la masía y cada emoción de tu día con nuestros fotógrafos y pilotos de drone colaboradores.</p>
+            </div>
+            <div class="card animate__animated animate__fadeInUp" style="animation-delay: 0.4s;">
+                <i class="fas fa-bus"></i>
+                <h3>Transporte VIP</h3>
+                <p>Gestión de autobuses para invitados y coches clásicos o de lujo para la llegada triunfal de los protagonistas.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="organizador" class="container">
+        <h2>Organizador de Protocolo</h2>
+        <p style="text-align: center; color: var(--stone-gray); margin-bottom: 40px;">Gestiona la distribución de tus invitados de forma visual. Crea mesas y asigna a tus familiares y amigos fácilmente.</p>
+        
+        <div class="guest-organizer">
+            <div class="guest-controls">
+                <input type="text" id="guestName" placeholder="Nombre del invitado...">
+                <button onclick="addGuest()"><i class="fas fa-user-plus"></i> Añadir</button>
+                <button onclick="addTable()"><i class="fas fa-plus-circle"></i> Nueva Mesa</button>
+            </div>
+            
+            <div class="guest-list-area" id="guestPool" ondrop="drop(event)" ondragover="allowDrop(event)">
+                <p style="color: #bbb; font-size: 0.8em; text-align: center;">Invitados sin asignar (Arrastra hacia las mesas)</p>
+                </div>
+
+            <div class="tables-area" id="tablesContainer">
+                </div>
+        </div>
+    </section>
+
+    <section id="contacto" class="container">
+        <h2>Solicita Información</h2>
+        <div class="grid-3" style="grid-template-columns: 1fr 2fr;">
+            <div>
+                <h3>Ubicación</h3>
+                <p><i class="fas fa-map-marker-alt" style="color:var(--secondary-terracotta)"></i> Carretera de las Masías, s/n, 08240 Manresa, Barcelona.</p>
+                <p><i class="fas fa-phone" style="color:var(--secondary-terracotta)"></i> +34 938 722 XXX</p>
+                <p><i class="fas fa-envelope" style="color:var(--secondary-terracotta)"></i> info@lencantmasia.cat</p>
+                <div style="margin-top:20px; border-radius:10px; overflow:hidden;">
+                    <img src="https://images.pexels.com/photos/2833333/pexels-photo-2833333.jpeg?auto=compress&cs=tinysrgb&w=400" style="width:100%;" alt="Mapa">
+                </div>
+            </div>
+            <form class="reservation-form">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                    <input type="text" placeholder="Nombre" required>
+                    <input type="text" placeholder="Apellidos" required>
+                </div>
+                <input type="email" placeholder="Correo electrónico" required>
+                <select required>
+                    <option value="">Tipo de celebración</option>
+                    <option value="boda">Boda</option>
+                    <option value="empresa">Evento Corporativo</option>
+                    <option value="comunion">Comunión / Bautizo</option>
+                    <option value="otro">Otro evento</option>
+                </select>
+                <textarea placeholder="Cuéntanos más sobre tu idea (Nº invitados, fecha aproximada, servicios extra...)" rows="6"></textarea>
+                <button type="submit" style="width: 100%; font-size: 1.2rem;">Enviar Solicitud de Presupuesto</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <div class="logo" style="margin-bottom: 20px;">L'Encant Masia</div>
+        <p>Tradición, elegancia y pasión en cada evento.</p>
+        <div class="social-icons" style="margin: 20px 0;">
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-facebook"></i></a>
+            <a href="#"><i class="fab fa-pinterest"></i></a>
+        </div>
+        <p style="font-size: 0.8rem; opacity: 0.7;">&copy; 2026 Masía L'Encant - Política de Privacidad | Aviso Legal</p>
+    </footer>
+
+    <script>
+        // --- LÓGICA DEL CALENDARIO ---
+        let currentDate = new Date();
+        function renderCalendar() {
+            const calendarEl = document.getElementById('calendar');
+            const monthYearEl = document.getElementById('currentMonthYear');
+            calendarEl.innerHTML = '';
+            
+            const year = currentDate.getFullYear();
+            const month = currentDate.getMonth();
+            const months = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
+            monthYearEl.innerText = `${months[month]} ${year}`;
+
+            const headers = ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'];
+            headers.forEach(h => calendarEl.innerHTML += `<div class="day-header">${h}</div>`);
+
+            const firstDay = new Date(year, month, 1).getDay();
+            const daysInMonth = new Date(year, month + 1, 0).getDate();
+            const offset = firstDay === 0 ? 6 : firstDay - 1;
+
+            for (let i = 0; i < offset; i++) calendarEl.innerHTML += `<div class="day"></div>`;
+
+            for (let d = 1; d <= daysInMonth; d++) {
+                const dayDiv = document.createElement('div');
+                dayDiv.className = 'day';
+                dayDiv.innerText = d;
+                
+                // Simulación de disponibilidad: Fines de semana ocupados
+                const dayOfWeek = new Date(year, month, d).getDay();
+                if (dayOfWeek === 0 || dayOfWeek === 6) {
+                    dayDiv.className += ' booked';
+                } else {
+                    dayDiv.className += ' available';
+                    dayDiv.onclick = function() {
+                        document.querySelectorAll('.day').forEach(el => el.classList.remove('selected'));
+                        this.classList.add('selected');
+                    };
+                }
+                calendarEl.appendChild(dayDiv);
+            }
+        }
+        function changeMonth(step) { currentDate.setMonth(currentDate.getMonth() + step); renderCalendar(); }
+        renderCalendar();
+
+        // --- LÓGICA DEL ORGANIZADOR DE INVITADOS ---
+        function allowDrop(ev) { ev.preventDefault(); }
+        function drag(ev) { ev.dataTransfer.setData("text", ev.target.id); }
+        function drop(ev) {
+            ev.preventDefault();
+            var data = ev.dataTransfer.getData("text");
+            var target = ev.target.closest('.table-dropzone') || document.getElementById('guestPool');
+            target.appendChild(document.getElementById(data));
+        }
+
+        let guestCount = 0;
+        function addGuest() {
+            const name = document.getElementById('guestName').value;
+            if (!name) return;
+            const guest = document.createElement('div');
+            guest.className = 'guest-item';
+            guest.innerText = name;
+            guest.id = 'guest-' + guestCount++;
+            guest.draggable = true;
+            guest.ondragstart = drag;
+            document.getElementById('guestPool').appendChild(guest);
+            document.getElementById('guestName').value = '';
+        }
+
+        let tableCount = 1;
+        function addTable() {
+            const container = document.getElementById('tablesContainer');
+            const table = document.createElement('div');
+            table.className = 'table-dropzone';
+            table.ondrop = drop;
+            table.ondragover = allowDrop;
+            table.innerHTML = `<span class="table-title">Mesa ${tableCount++}</span>`;
+            container.appendChild(table);
+        }
+        // Crear 2 mesas por defecto
+        addTable(); addTable();
+    </script>
+</body>
+</html>
